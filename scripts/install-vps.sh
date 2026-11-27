@@ -14,7 +14,7 @@
 #
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/YOUR_ORG/YOUR_REPO.git}"
+REPO_URL="${REPO_URL:-https://github.com/amtoolit-ship-it/sportsbook.git}"
 BRANCH="${BRANCH:-main}"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/nextgen-sportsbook}"
 DOMAIN="${DOMAIN:-}"

@@ -36,7 +36,7 @@ docker compose -f infrastructure/docker-compose.yml up --build -d
 On the server (Ubuntu recommended), with Docker available:
 
 ```bash
-export REPO_URL="https://github.com/YOUR_ORG/YOUR_REPO.git"
+export REPO_URL="https://github.com/amtoolit-ship-it/sportsbook.git"
 git clone "$REPO_URL" && cd YOUR_REPO
 bash scripts/install-vps.sh
 ```
@@ -57,10 +57,10 @@ Copy `infrastructure/env.vps.example` to `.env.vps` and set secrets before produ
 
 ## Image registry (optional)
 
-Prebuilt image pushes use `IMAGE_PREFIX` (default `ghcr.io/YOUR_ORG`). Override when building:
+Prebuilt image pushes use `IMAGE_PREFIX` (default `ghcr.io/amtoolit-ship-it`). Override when building:
 
 ```bash
-IMAGE_PREFIX=ghcr.io/YOUR_ORG bash scripts/build-and-push-images.sh
+IMAGE_PREFIX=ghcr.io/amtoolit-ship-it bash scripts/build-and-push-images.sh
 ```
 
 ## Demo seed accounts (local / sandbox)

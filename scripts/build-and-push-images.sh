@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build and push VPS portal/API images for faster installs (USE_PREBUILT_IMAGES=1).
 #
-#   export IMAGE_PREFIX=ghcr.io/YOUR_ORG
+#   export IMAGE_PREFIX=ghcr.io/amtoolit-ship-it
 #   export IMAGE_TAG=latest
 #   bash scripts/build-and-push-images.sh
 #
@@ -11,7 +11,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-IMAGE_PREFIX="${IMAGE_PREFIX:-ghcr.io/YOUR_ORG}"
+IMAGE_PREFIX="${IMAGE_PREFIX:-ghcr.io/amtoolit-ship-it}"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 API_BASE="${NEXT_PUBLIC_API_BASE_URL:-https://example.com/api/v1}"
 CUSTOMER_ORIGIN="${NEXT_PUBLIC_CUSTOMER_ORIGIN:-https://example.com}"

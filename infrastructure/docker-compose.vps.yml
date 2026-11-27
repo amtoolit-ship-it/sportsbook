@@ -37,7 +37,7 @@ services:
       retries: 20
 
   api:
-    image: ${IMAGE_PREFIX:-ghcr.io/YOUR_ORG}/nextgen-api:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/amtoolit-ship-it}/nextgen-api:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: infrastructure/docker/Dockerfile.api.vps
@@ -74,7 +74,7 @@ services:
         condition: service_healthy
 
   customer:
-    image: ${IMAGE_PREFIX:-ghcr.io/YOUR_ORG}/nextgen-customer:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/amtoolit-ship-it}/nextgen-customer:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: infrastructure/docker/Dockerfile.next
@@ -92,7 +92,7 @@ services:
       - api
 
   admin:
-    image: ${IMAGE_PREFIX:-ghcr.io/YOUR_ORG}/nextgen-admin:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/amtoolit-ship-it}/nextgen-admin:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: infrastructure/docker/Dockerfile.next
@@ -110,7 +110,7 @@ services:
       - api
 
   agent:
-    image: ${IMAGE_PREFIX:-ghcr.io/YOUR_ORG}/nextgen-agent:${IMAGE_TAG:-latest}
+    image: ${IMAGE_PREFIX:-ghcr.io/amtoolit-ship-it}/nextgen-agent:${IMAGE_TAG:-latest}
     build:
       context: ..
       dockerfile: infrastructure/docker/Dockerfile.next
