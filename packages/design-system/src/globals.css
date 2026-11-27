@@ -1,0 +1,230 @@
+/* Shared structural tokens — colors live only under [data-theme]. */
+:root {
+  --ng-radius-sm: 6px;
+  --ng-radius-md: 10px;
+  --ng-radius-lg: 14px;
+  --ng-font-display: "Sora", "Segoe UI", sans-serif;
+  --ng-font-body: "Manrope", "Segoe UI", sans-serif;
+  --ng-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Fallbacks before theme script runs (match night default in layout). */
+  --ng-bg: #090a0c;
+  --ng-surface: #111318;
+  --ng-surface-2: #181b21;
+  --ng-border: #2a2e36;
+  --ng-text: #f4f4f5;
+  --ng-muted: #9ca3af;
+  --ng-accent: #f5a524;
+  --ng-accent-ink: #0a0a0a;
+  --ng-danger: #f87171;
+  --ng-live: #f87171;
+  --ng-odds-up: #4ade80;
+  --ng-odds-down: #fb7185;
+  --ng-focus: #f5a524;
+  --ng-win: #4ade80;
+  --ng-loss: #9ca3af;
+  --ng-shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --ng-atmosphere-base: #090a0c;
+  --ng-atmosphere-mid: #12151a;
+  --ng-atmosphere-edge: rgba(36, 42, 54, 0.45);
+  --ng-chat-panel: #111318;
+  --ng-chat-input: #181b21;
+  --ng-chat-composer: #111318;
+  --ng-chat-bubble-mine: #f5a524;
+  --ng-chat-bubble-mine-ink: #0a0a0a;
+  --ng-chat-bubble-peer: #181b21;
+  --ng-chat-bubble-peer-border: #2a2e36;
+  --ng-chat-system: #27272a;
+  color-scheme: dark;
+}
+
+/* Day — cool zinc paper; amber only on CTAs/links, never in the wash. */
+[data-theme="day"] {
+  --ng-bg: #f3f4f6;
+  --ng-surface: #ffffff;
+  --ng-surface-2: #eef0f3;
+  --ng-border: #e2e5ea;
+  --ng-text: #18181b;
+  --ng-muted: #71717a;
+  --ng-accent: #f5a524;
+  --ng-accent-ink: #18181b;
+  --ng-danger: #dc2626;
+  --ng-live: #dc2626;
+  --ng-odds-up: #16a34a;
+  --ng-odds-down: #e11d48;
+  --ng-focus: #f5a524;
+  --ng-win: #16a34a;
+  --ng-loss: #71717a;
+  --ng-shadow-soft: 0 12px 36px rgba(24, 28, 36, 0.08);
+  --ng-atmosphere-base: #f3f4f6;
+  --ng-atmosphere-mid: #e8ebef;
+  --ng-atmosphere-edge: rgba(24, 28, 36, 0.045);
+  --ng-chat-panel: #ffffff;
+  --ng-chat-input: #eef0f3;
+  --ng-chat-composer: #ffffff;
+  --ng-chat-bubble-mine: #f5a524;
+  --ng-chat-bubble-mine-ink: #18181b;
+  --ng-chat-bubble-peer: #f8f9fb;
+  --ng-chat-bubble-peer-border: #e2e5ea;
+  --ng-chat-system: #e4e4e7;
+  color-scheme: light;
+}
+
+/* Night — ink / graphite stadium feel; no purple, no amber sky glow. */
+[data-theme="night"] {
+  --ng-bg: #090a0c;
+  --ng-surface: #111318;
+  --ng-surface-2: #181b21;
+  --ng-border: #2a2e36;
+  --ng-text: #f4f4f5;
+  --ng-muted: #9ca3af;
+  --ng-accent: #f5a524;
+  --ng-accent-ink: #0a0a0a;
+  --ng-danger: #f87171;
+  --ng-live: #f87171;
+  --ng-odds-up: #4ade80;
+  --ng-odds-down: #fb7185;
+  --ng-focus: #f5a524;
+  --ng-win: #4ade80;
+  --ng-loss: #9ca3af;
+  --ng-shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.55);
+  --ng-atmosphere-base: #090a0c;
+  --ng-atmosphere-mid: #12151a;
+  --ng-atmosphere-edge: rgba(36, 42, 54, 0.45);
+  --ng-chat-panel: #111318;
+  --ng-chat-input: #181b21;
+  --ng-chat-composer: #111318;
+  --ng-chat-bubble-mine: #f5a524;
+  --ng-chat-bubble-mine-ink: #0a0a0a;
+  --ng-chat-bubble-peer: #181b21;
+  --ng-chat-bubble-peer-border: #2a2e36;
+  --ng-chat-system: #27272a;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--ng-bg);
+  color: var(--ng-text);
+  font-family: var(--ng-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ng-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ng-accent) 35%, transparent);
+  color: var(--ng-text);
+}
+
+/*
+  Atmosphere: layered neutral depth (zinc / ink).
+  Accent color is intentionally excluded — CTAs own amber.
+*/
+.ng-atmosphere {
+  background-color: var(--ng-atmosphere-base);
+  background-image:
+    linear-gradient(
+      165deg,
+      var(--ng-atmosphere-mid) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse 70% 42% at 100% 0%,
+      var(--ng-atmosphere-edge),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 55% 38% at 0% 100%,
+      var(--ng-atmosphere-edge),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ng-atmosphere-base) 0%,
+      var(--ng-bg) 100%
+    );
+  background-attachment: fixed;
+}
+
+@media (max-width: 640px) {
+  .ng-atmosphere {
+    /* Fixed backgrounds can jank on mobile scroll. */
+    background-attachment: scroll;
+  }
+}
+
+.ng-tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--ng-font-mono);
+}
+
+.ng-link {
+  color: var(--ng-accent);
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.ng-link:hover {
+  filter: brightness(1.08);
+}
+
+.ng-btn-primary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ng-radius-md);
+  border: none;
+  background: var(--ng-accent);
+  color: var(--ng-accent-ink);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.ng-btn-primary:hover {
+  filter: brightness(0.96);
+}
+
+.ng-btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

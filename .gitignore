@@ -1,0 +1,32 @@
+node_modules
+.turbo
+.next
+dist
+out
+coverage
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.cursor/
+apps/api/vendor
+apps/api/storage/*.key
+apps/api/bootstrap/cache/*.php
+!apps/api/bootstrap/cache/.gitignore
+apps/api/.env
+apps/api/public/hot
+apps/api/public/storage
+.phpunit.result.cache
+docker-data
+*.sqlite
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Generated deploy package (rebuild: scripts/pack-production-deploy.ps1)
+/production deploy/
+/production-deploy.zip
+.env.vps
